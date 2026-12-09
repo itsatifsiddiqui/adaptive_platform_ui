@@ -102,6 +102,8 @@ final class TabRootController: UITabBarController, UITabBarControllerDelegate {
             setValue(actionId, forKey: prominentKey)
         }
 
+        // The app's theme colour, not the system blue, so it follows the app's own light or dark setting.
+        tabBar.tintColor = (args["tint"] as? NSNumber).map { TabItemImages.colorFromARGB($0.intValue) }
         selectTab(at: (args["selectedIndex"] as? NSNumber)?.intValue ?? 0)
         updateTabBarHidden()
     }

@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 
 import '../widgets/adaptive_scaffold.dart';
 import '../widgets/ios26/native_tab_icons.dart';
@@ -147,6 +147,7 @@ class _NativeRootTabBarState extends State<NativeRootTabBar> {
           'badge': _badgeOf(destination),
         },
     ],
+    'tint': CupertinoTheme.of(context).primaryColor.toARGB32(),
     if (widget.action case final action?)
       'action': {
         'id': _actionId,
